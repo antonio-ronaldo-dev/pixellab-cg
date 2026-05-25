@@ -1,9 +1,3 @@
-# PixelLab CG
-
-PixelLab CG é um aplicativo Android educacional criado em Kotlin e Jetpack Compose para demonstrar conceitos de Processamento Digital de Imagens e Computação Gráfica.
-
-Projeto desenvolvido por **A. Ronaldo Filho** e **Alberto Gilson**, alunos da **Universidade Federal Rural da Amazônia (UFRA)**, no curso de **Sistemas de Informação** pelo programa **FormaPará**.
-
 ## Visão geral
 
 O app funciona como um laboratório visual offline. Ele reúne filtros espaciais, histograma acumulado, transformações geométricas e rasterização de linhas com o algoritmo de Bresenham em telas interativas e prontas para apresentação acadêmica.

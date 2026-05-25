@@ -28,13 +28,13 @@ private val DarkScheme = darkColorScheme(
 )
 
 private val LightScheme = lightColorScheme(
-    primary = ElectricBlue,
-    secondary = VioletGlow,
-    tertiary = CyanGlow,
+    primary = Color(0xFF1769E8),
+    secondary = Color(0xFF6D35D8),
+    tertiary = Color(0xFF0EA5E9),
     background = LightBlueBg,
-    surface = Color.White,
-    surfaceVariant = Color(0xFFE2E8F0),
-    outline = Color(0xFFCBD5E1),
+    surface = LightSurface,
+    surfaceVariant = LightSurfaceAlt,
+    outline = Color(0xFFBFD0E6),
     onPrimary = Color.White,
     onSecondary = Color.White,
     onBackground = SlateText,

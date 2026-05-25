@@ -1,6 +1,9 @@
 package com.pixellabcg.components
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -19,11 +22,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import com.pixellabcg.ui.theme.GlassStrokeDark
@@ -39,11 +42,43 @@ fun GlassCard(
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
-    val scale by animateFloatAsState(if (pressed) 0.98f else 1f, label = "cardScale")
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val targetElevation = if (pressed) 2.dp else if (dark) 10.dp else 5.dp
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.985f else 1f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMediumLow
+        ),
+        label = "cardScale"
+    )
+    val elevation by animateDpAsState(
+        targetValue = targetElevation,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioNoBouncy,
+            stiffness = Spring.StiffnessMedium
+        ),
+        label = "cardElevation"
+    )
     val shape = RoundedCornerShape(8.dp)
-    val tint = if (dark) Color.White.copy(alpha = 0.11f) else Color.White.copy(alpha = 0.72f)
+    val tint = if (dark) Color.White.copy(alpha = 0.11f) else Color.White.copy(alpha = 0.94f)
     val stroke = if (dark) GlassStrokeDark else GlassStrokeLight
+    val cardBrush = if (dark) {
+        Brush.linearGradient(
+            listOf(
+                Color.White.copy(alpha = 0.14f),
+                tint,
+                MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)
+            )
+        )
+    } else {
+        Brush.verticalGradient(
+            listOf(
+                Color.White.copy(alpha = 0.98f),
+                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.42f)
+            )
+        )
+    }
     val accentBrush = Brush.horizontalGradient(
         listOf(
             MaterialTheme.colorScheme.primary,
@@ -63,18 +98,13 @@ fun GlassCard(
 
     Box(
         modifier = modifier
-            .scale(scale)
-            .shadow(elevation = if (dark) 10.dp else 14.dp, shape = shape, clip = false)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .shadow(elevation = elevation, shape = shape, clip = false)
             .clip(shape)
-            .background(
-                Brush.linearGradient(
-                    listOf(
-                        Color.White.copy(alpha = if (dark) 0.14f else 0.86f),
-                        tint,
-                        MaterialTheme.colorScheme.primary.copy(alpha = if (dark) 0.08f else 0.07f)
-                    )
-                )
-            )
+            .background(cardBrush)
             .drawBehind {
                 if (showAccent) {
                     drawRect(

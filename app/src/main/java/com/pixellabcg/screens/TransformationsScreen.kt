@@ -229,8 +229,8 @@ private fun TransformationCanvas(
 
         withTransform({
             translate(center.x + animatedX, center.y + animatedY)
-            rotate(animatedRotation)
-            scale(animatedScale, animatedScale)
+            rotate(animatedRotation, pivot = Offset.Zero)
+            scale(animatedScale, animatedScale, pivot = Offset.Zero)
         }) {
             drawShape(shapeType, 96f, figureColor, Stroke(width = 7f))
         }

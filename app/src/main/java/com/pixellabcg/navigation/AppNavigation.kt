@@ -2,6 +2,10 @@ package com.pixellabcg.navigation
 
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
@@ -29,10 +33,26 @@ fun AppNavigation(
     NavHost(
         navController = navController,
         startDestination = Routes.Home.route,
-        enterTransition = { fadeIn() + slideInHorizontally { it / 6 } },
-        exitTransition = { fadeOut() + slideOutHorizontally { -it / 8 } },
-        popEnterTransition = { fadeIn() + slideInHorizontally { -it / 6 } },
-        popExitTransition = { fadeOut() + slideOutHorizontally { it / 8 } }
+        enterTransition = {
+            fadeIn(tween(220, easing = FastOutSlowInEasing)) +
+                slideInHorizontally(tween(360, easing = FastOutSlowInEasing)) { it / 5 } +
+                scaleIn(tween(360, easing = FastOutSlowInEasing), initialScale = 0.985f)
+        },
+        exitTransition = {
+            fadeOut(tween(160, easing = FastOutSlowInEasing)) +
+                slideOutHorizontally(tween(260, easing = FastOutSlowInEasing)) { -it / 10 } +
+                scaleOut(tween(260, easing = FastOutSlowInEasing), targetScale = 0.99f)
+        },
+        popEnterTransition = {
+            fadeIn(tween(220, easing = FastOutSlowInEasing)) +
+                slideInHorizontally(tween(360, easing = FastOutSlowInEasing)) { -it / 5 } +
+                scaleIn(tween(360, easing = FastOutSlowInEasing), initialScale = 0.985f)
+        },
+        popExitTransition = {
+            fadeOut(tween(160, easing = FastOutSlowInEasing)) +
+                slideOutHorizontally(tween(260, easing = FastOutSlowInEasing)) { it / 10 } +
+                scaleOut(tween(260, easing = FastOutSlowInEasing), targetScale = 0.99f)
+        }
     ) {
         composable(Routes.Home.route) {
             HomeScreen(

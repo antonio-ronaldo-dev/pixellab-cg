@@ -154,7 +154,7 @@ object ImageFilters {
         paint.color = Color.rgb(15, 23, 42)
         paint.textSize = 52f
         paint.isFakeBoldText = true
-        canvas.drawText("PixelLab", w * 0.56f, h * 0.28f, paint)
+        canvas.drawText("Teste CG", w * 0.56f, h * 0.28f, paint)
         paint.textSize = 30f
         paint.isFakeBoldText = false
         canvas.drawText("CG / PDI", w * 0.56f, h * 0.36f, paint)

@@ -224,13 +224,14 @@ fun HighPassFilterScreen(
 
             SectionTitle(text = "Histograma acumulado")
             GlassCard {
-                HistogramChart(cumulativeHistogram = cumulativeHistogram)
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = cumulativeHistogram?.lastOrNull()?.let { "Total acumulado: $it pixels" }
-                        ?: "Selecione uma imagem para calcular o histograma.",
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.70f)
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    HistogramChart(cumulativeHistogram = cumulativeHistogram)
+                    Text(
+                        text = cumulativeHistogram?.lastOrNull()?.let { "Total acumulado: $it pixels" }
+                            ?: "Selecione uma imagem para calcular o histograma.",
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.70f)
+                    )
+                }
             }
         }
     }

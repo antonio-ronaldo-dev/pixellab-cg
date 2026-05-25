@@ -2,13 +2,29 @@
 
 PixelLab CG é um aplicativo Android educacional criado em Kotlin e Jetpack Compose para demonstrar conceitos de Processamento Digital de Imagens e Computação Gráfica.
 
+Projeto desenvolvido por **A. Ronaldo Filho** e **Alberto Gilson**, alunos da **Universidade Federal Rural da Amazônia (UFRA)**, no curso de **Sistemas de Informação** pelo programa **FormaPará**.
+
 ## Visão geral
 
 O app funciona como um laboratório visual offline. Ele reúne filtros espaciais, histograma acumulado, transformações geométricas e rasterização de linhas com o algoritmo de Bresenham em telas interativas e prontas para apresentação acadêmica.
 
+O projeto foi construído em prol de um trabalho avaliativo da disciplina de **Computação Gráfica**, ministrada pelo professor **Koiti Yasojima**.
+
 ## Objetivo acadêmico
 
 O objetivo é transformar conceitos de Computação Gráfica e Processamento Digital de Imagens em experimentos visuais. O usuário pode selecionar imagens, aplicar filtros, observar histogramas, manipular formas no plano cartesiano e acompanhar decisões de rasterização passo a passo.
+
+Como trabalho acadêmico, o aplicativo busca apresentar de forma prática e didática conteúdos estudados na disciplina, facilitando a visualização dos algoritmos e seus efeitos.
+
+## Contexto acadêmico
+
+- **Instituição:** Universidade Federal Rural da Amazônia (UFRA)
+- **Curso:** Sistemas de Informação
+- **Programa:** FormaPará
+- **Disciplina:** Computação Gráfica
+- **Professor:** Koiti Yasojima
+- **Contato do professor:** koiti.yasojima@ufra.edu.br
+- **Autores:** A. Ronaldo Filho e Alberto Gilson
 
 ## Funcionalidades
 
@@ -167,10 +183,14 @@ Explica e simula o algoritmo de Bresenham para linhas em qualquer direção. A s
 - Suporte a salvar imagens no histórico
 - Compartilhamento da imagem processada
 
-## Autor
+## Autores
 
-Preencha com o nome do autor ou equipe antes da publicação.
+- **A. Ronaldo Filho**  
+  GitHub: [antonio-ronaldo-dev](https://github.com/antonio-ronaldo-dev)
+
+- **Alberto Gilson**  
+  GitHub: [AlbertoDev-br](https://github.com/AlbertoDev-br)
 
 ## Licença
 
-Este projeto pode ser distribuído sob a licença MIT. Ajuste esta seção conforme a licença escolhida para o repositório.
+Projeto desenvolvido para fins acadêmicos como trabalho avaliativo da disciplina de Computação Gráfica. Caso seja publicado para uso aberto, recomenda-se adicionar uma licença formal ao repositório.

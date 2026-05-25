@@ -12,6 +12,8 @@ import androidx.compose.ui.graphics.luminance
 import com.pixellabcg.ui.theme.CyanGlow
 import com.pixellabcg.ui.theme.DeepNavy
 import com.pixellabcg.ui.theme.LightBlueBg
+import com.pixellabcg.ui.theme.LightSurface
+import com.pixellabcg.ui.theme.LightSurfaceAlt
 import com.pixellabcg.ui.theme.VioletGlow
 
 @Composable
@@ -28,9 +30,10 @@ fun ScreenBackground(
         )
     } else {
         listOf(
+            LightSurface,
             LightBlueBg,
-            CyanGlow.copy(alpha = 0.08f),
-            VioletGlow.copy(alpha = 0.06f)
+            LightSurfaceAlt,
+            CyanGlow.copy(alpha = 0.10f)
         )
     }
 

@@ -38,8 +38,12 @@ fun AppTopBar(
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        MaterialTheme.colorScheme.background.copy(alpha = if (dark) 0.82f else 0.70f),
-                        MaterialTheme.colorScheme.background.copy(alpha = 0.18f)
+                        if (dark) {
+                            MaterialTheme.colorScheme.background.copy(alpha = 0.82f)
+                        } else {
+                            MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)
+                        },
+                        MaterialTheme.colorScheme.background.copy(alpha = if (dark) 0.18f else 0.58f)
                     )
                 )
             )

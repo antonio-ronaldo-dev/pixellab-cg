@@ -1,10 +1,16 @@
 package com.pixellabcg.components
 
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -30,6 +36,15 @@ fun PixelGrid(
     val currentColor = MaterialTheme.colorScheme.secondary
     val startColor = Color(0xFF22C55E)
     val endColor = Color(0xFFF97316)
+    val pulse by rememberInfiniteTransition(label = "pixelPulse").animateFloat(
+        initialValue = 0.65f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 680),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "pixelPulseValue"
+    )
 
     Canvas(modifier = modifier.fillMaxWidth().aspectRatio(columns.toFloat() / rows.toFloat())) {
         val cell = min(size.width / columns, size.height / rows)
@@ -48,6 +63,15 @@ fun PixelGrid(
                 topLeft = Offset(originX + step.x * cell, originY + step.y * cell),
                 size = Size(cell, cell)
             )
+            if (isCurrent) {
+                val inset = cell * (0.10f + (1f - pulse) * 0.08f)
+                drawRect(
+                    color = currentColor.copy(alpha = 0.32f * pulse),
+                    topLeft = Offset(originX + step.x * cell - inset, originY + step.y * cell - inset),
+                    size = Size(cell + inset * 2f, cell + inset * 2f),
+                    style = Stroke(width = 4f * pulse)
+                )
+            }
         }
 
         drawPointCell(start.first, start.second, columns, rows, originX, originY, cell, startColor)

@@ -1,7 +1,7 @@
 package com.pixellabcg.navigation
 
 sealed class Routes(val route: String, val title: String) {
-    data object Home : Routes("home", "PixelLab CG")
+    data object Home : Routes("home", "Início")
     data object HighPass : Routes("high_pass", "Filtro Passa-Alto")
     data object FilterComparison : Routes("filter_comparison", "Passa-Alto vs Passa-Baixo")
     data object Transformations : Routes("transformations", "Transformações Geométricas")

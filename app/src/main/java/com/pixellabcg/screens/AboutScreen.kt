@@ -37,13 +37,13 @@ fun AboutScreen(
             GlassCard {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "PixelLab CG",
+                        text = "Trabalho acadêmico",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "PixelLab CG é um aplicativo educacional desenvolvido para demonstrar conceitos fundamentais de Computação Gráfica e Processamento Digital de Imagens. O projeto reúne filtros, histogramas, transformações geométricas e rasterização de linhas em um ambiente interativo para estudo e apresentação acadêmica.",
+                        text = "Aplicativo educacional desenvolvido para demonstrar conceitos fundamentais de Computação Gráfica e Processamento Digital de Imagens. O projeto reúne filtros, histogramas, transformações geométricas e rasterização de linhas em um ambiente interativo para estudo, demonstração e avaliação acadêmica.",
                         color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.76f)
                     )
                 }
@@ -51,7 +51,23 @@ fun AboutScreen(
 
             InfoCard(
                 title = "Objetivo acadêmico",
-                body = "Apoiar aulas, seminários e estudos práticos com exemplos visuais, interativos e executáveis offline."
+                body = "Projeto desenvolvido como trabalho avaliativo da disciplina de Computação Gráfica, com foco em demonstrações visuais e interativas de algoritmos e técnicas estudadas em sala."
+            )
+            InfoCard(
+                title = "Autores",
+                body = "A. Ronaldo Filho e Alberto Gilson."
+            )
+            InfoCard(
+                title = "Instituição",
+                body = "Universidade Federal Rural da Amazônia (UFRA), curso de Sistemas de Informação, pelo programa FormaPará."
+            )
+            InfoCard(
+                title = "Disciplina",
+                body = "Computação Gráfica."
+            )
+            InfoCard(
+                title = "Professor",
+                body = "Koiti Yasojima - koiti.yasojima@ufra.edu.br"
             )
             InfoCard(
                 title = "Tecnologias usadas",
@@ -61,8 +77,10 @@ fun AboutScreen(
                 title = "Funcionalidades",
                 body = "Seleção de imagem, filtro passa-alto, filtro passa-baixo, histograma acumulado, transformações geométricas, teoria visual e simulador de Bresenham."
             )
-            InfoCard(title = "Autor", body = "Nome do autor: preencher no README ou antes da publicação.")
-            InfoCard(title = "GitHub", body = "https://github.com/seu-usuario/pixellab-cg")
+            InfoCard(
+                title = "GitHub dos autores",
+                body = "A. Ronaldo Filho: https://github.com/antonio-ronaldo-dev\nAlberto Gilson: https://github.com/AlbertoDev-br"
+            )
             InfoCard(title = "Versão", body = "1.0.0")
         }
     }
